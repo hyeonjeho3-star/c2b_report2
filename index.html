@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>타이밍벨트용 고성능 폴리머 소재 기술 현황 보고서 (2020-2024)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Search */
+        .search-container {
+            margin-top: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: #f8f9fa;
+            padding: 2rem 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .nav-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.3rem;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.6rem 1rem;
+            color: #555;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .content {
+            padding: 3rem;
+            max-width: 900px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 20px;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section h3 {
+            font-size: 1.5rem;
+            color: #764ba2;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section h4 {
+            font-size: 1.2rem;
+            color: #555;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .summary-box h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tags/Badges */
+        .tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: #667eea;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag.trl-high {
+            background: #28a745;
+        }
+
+        .tag.trl-mid {
+            background: #ffc107;
+        }
+
+        .tag.trl-low {
+            background: #dc3545;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .info-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        /* Highlight Box */
+        .highlight {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .content {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.5);
+            transition: all 0.3s;
+        }
+
+        .scroll-top:hover {
+            background: #764ba2;
+            transform: translateY(-5px);
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar, .header, .scroll-top {
+                display: none;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .content {
+                padding: 0;
+            }
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="nav-title">목차</div>
+            <ul class="nav-list" id="navList">
+                <li class="nav-item"><a href="#summary" class="nav-link">핵심 요약</a></li>
+                <li class="nav-item"><a href="#section1" class="nav-link">1. 상용화된 폴리머 소재</a></li>
+                <li class="nav-item"><a href="#section2" class="nav-link">2. 신규 개발 중인 소재</a></li>
+                <li class="nav-item"><a href="#section3" class="nav-link">3. 소재별 핵심 특성 비교</a></li>
+                <li class="nav-item"><a href="#section4" class="nav-link">4. 기술성숙도(TRL) 분류</a></li>
+                <li class="nav-item"><a href="#section5" class="nav-link">5. 시장 현황 및 전망</a></li>
+                <li class="nav-item"><a href="#section6" class="nav-link">6. 주요 제조사</a></li>
+                <li class="nav-item"><a href="#section7" class="nav-link">7. 응용 분야별 적합 소재</a></li>
+                <li class="nav-item"><a href="#section8" class="nav-link">8. 기술 로드맵</a></li>
+                <li class="nav-item"><a href="#section9" class="nav-link">9. 결론 및 권고사항</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>타이밍벨트용 고성능 폴리머 소재 기술 현황 종합 보고서</h1>
+                <div class="subtitle">2020-2024년 기술 동향 및 시장 분석</div>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="검색어를 입력하세요...">
+                </div>
+            </div>
+
+            <div class="content" id="mainContent">
+                <!-- Summary Section -->
+                <section id="summary" class="section">
+                    <div class="summary-box">
+                        <h2>핵심 요약</h2>
+                        <p>타이밍벨트 소재 기술은 2020-2024년 동안 점진적 고도화를 달성했으며, 전 세계 시장 규모는 75억 달러(2024)에서 109억 달러(2033)로 성장 전망이다. 폴리우레탄(PU)이 산업용 타이밍벨트의 주력 소재로 자리잡았고, 수소화 니트릴 고무(HNBR)는 고온 자동차 엔진용 표준이 되었다.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">$7.5B</div>
+                            <div class="stat-label">2024년 시장 규모</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$10.9B</div>
+                            <div class="stat-label">2033년 예상 규모</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4.2%</div>
+                            <div class="stat-label">연평균 성장률(CAGR)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">41%</div>
+                            <div class="stat-label">아시아-태평양 점유율</div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>주요 성과</h4>
+                        <ul>
+                            <li><strong>탄소섬유 강화 벨트:</strong> Gates와 Continental이 상용 제품 출시 (TRL 9)</li>
+                            <li><strong>바이오 기반 폴리우레탄:</strong> Megadyne과 Breco가 2023-2024년 상용 제품 라인 출시</li>
+                            <li><strong>탄소나노튜브(CNT):</strong> 연구 단계(TRL 4-6), 타이밍벨트 상용 제품 아직 없음</li>
+                            <li><strong>자가치유 폴리머:</strong> 실험실 단계(TRL 3-5), 상용화까지 5-10년 전망</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 1: 상용화된 소재 -->
+                <section id="section1" class="section">
+                    <h2>1. 현재 상용화된 타이밍벨트용 폴리머 소재</h2>
+                    
+                    <h3>1.1 폴리우레탄(Polyurethane, PU) 계열</h3>
+                    <span class="tag trl-high">TRL 9</span>
+                    <span class="tag">상용화 완료</span>
+                    
+                    <p>열가소성 폴리우레탄(TPU)이 산업용 타이밍벨트 시장의 주류 소재로 자리잡았다. 2024년 기준 PU 타이밍벨트 시장은 26-26.5억 달러 규모이며, CAGR 3-7%로 2030년까지 32-33.5억 달러로 성장할 전망이다.</p>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TPU 유형</th>
+                                    <th>인장강도</th>
+                                    <th>신율</th>
+                                    <th>유리전이온도</th>
+                                    <th>주요 응용</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>폴리에스터 기반 TPU</td>
+                                    <td>&gt;60 MPa</td>
+                                    <td>410%</td>
+                                    <td>-</td>
+                                    <td>고하중, 내마모 응용</td>
+                                </tr>
+                                <tr>
+                                    <td>폴리에테르 기반 TPU</td>
+                                    <td>~50 MPa</td>
+                                    <td>550%</td>
+                                    <td>-70°C</td>
+                                    <td>저온 유연성, 내가수분해</td>
+                                </tr>
+                                <tr>
+                                    <td>폴리카보네이트 기반 TPU</td>
+                                    <td>최고급</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>고성능 응용</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>기술 사양</h4>
+                        <ul>
+                            <li><strong>작동 온도:</strong> -30°C ~ +80°C (단기 노출 +115°C)</li>
+                            <li><strong>인장강도:</strong> 50-70 MPa</li>
+                            <li><strong>경도:</strong> 84-92 Shore A</li>
+                            <li><strong>내마모성:</strong> Taber 마모값 0.35-0.5 mg (플라스틱 중 최저)</li>
+                            <li><strong>특징:</strong> 천연 고무 대비 5배 우수한 내마모성, 분진 발생 없음</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>2020-2024년 주요 제품 출시:</strong>
+                        <ul>
+                            <li>Continental Synchromotion (2023년 2월): 강철 코드 무한 PU 벨트</li>
+                            <li>Megadyne MEGAPOWER 2 (2024년 1월): 이전 세대 대비 30% 성능 향상</li>
+                            <li>BRECOflex BRECOroll (2024년 10월): 내장 가이드 롤러, 마찰/소음 감소</li>
+                        </ul>
+                    </div>
+
+                    <h3>1.2 플루오로엘라스토머(FKM) 계열</h3>
+                    <p>FKM은 극한 화학적/열적 환경용 프리미엄 소재이나, 타이밍벨트 응용은 극히 드물다. Gates, ContiTech, Mitsuboshi, Dayco, Bando 모두 FKM 타이밍벨트 상용 제품이 없음이 확인되었다.</p>
+                    
+                    <div class="info-card">
+                        <h4>FKM 기술 사양</h4>
+                        <ul>
+                            <li><strong>작동 온도:</strong> -29°C ~ +260°C</li>
+                            <li><strong>경도:</strong> 50-95 Shore A</li>
+                            <li><strong>인장강도:</strong> 7-17.5 MPa</li>
+                            <li><strong>압축영구변형:</strong> 16-17% (22h/200°C)</li>
+                            <li><strong>비용:</strong> 벌크 소재 $10-35/kg, 고급 제품 $40-80/kg</li>
+                            <li><strong>주요 용도:</strong> 씰링, 오링, 가스켓 등 정적 밀봉 응용</li>
+                        </ul>
+                    </div>
+
+                    <h3>1.3 실리콘 고무 계열</h3>
+                    <p>실리콘은 극한 온도 범위 응용의 특화 소재입니다.</p>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>유형</th>
+                                    <th>온도 범위</th>
+                                    <th>특성</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>VMQ</td>
+                                    <td>-60°C ~ +200°C<br>(특수: -100°C ~ +300°C)</td>
+                                    <td>일반 실리콘</td>
+                                </tr>
+                                <tr>
+                                    <td>FVMQ</td>
+                                    <td>-60°C ~ +175°C</td>
+                                    <td>향상된 화학 저항성</td>
+                                </tr>
+                                <tr>
+                                    <td>PVMQ</td>
+                                    <td>-80°C ~ +200°C</td>
+                                    <td>개선된 저온 성능</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p><strong>주요 응용:</strong> 식품 가공(고온 베이킹), 의료/제약(클린룸), 위생 제품(기저귀 생산), 전자(리플로우 오븐)</p>
+
+                    <h3>1.4 HNBR 및 EPDM</h3>
+                    
+                    <div class="info-card">
+                        <h4>HNBR (수소화 니트릴)</h4>
+                        <ul>
+                            <li>자동차 엔진 타이밍벨트 표준 소재</li>
+                            <li>온도 범위: -40°C ~ +150°C</li>
+                            <li>우수한 오일 저항성, 동적 성능</li>
+                            <li>30-40% 높은 파워 밀도 가능</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>EPDM</h4>
+                        <ul>
+                            <li>온도 범위: -45°C ~ +150°C</li>
+                            <li>우수한 내후성, 오존, UV 저항성</li>
+                            <li>York TruMotion: 네오프렌 대비 78% 적은 분진</li>
+                        </ul>
+                    </div>
+
+                    <h3>1.5 탄소섬유 강화 폴리머</h3>
+                    <span class="tag trl-high">TRL 9</span>
+                    <span class="tag">상용화 완료</span>
+                    
+                    <p>탄소섬유 강화 타이밍벨트는 Gates Corporation이 Poly Chain® Carbon™ 브랜드로 성공적으로 상용화했다. PAN계 탄소섬유를 사용하며, 공식 문서에서 "patented Carbon Fibre tensile cords"로 명시하고 있다.</p>
+                    
+                    <div class="info-card">
+                        <h4>주요 특성</h4>
+                        <ul>
+                            <li><strong>강도:</strong> 순정 벨트 대비 300% 향상</li>
+                            <li><strong>내열성:</strong> 3배 향상</li>
+                            <li><strong>작동 온도:</strong> 130°C+</li>
+                            <li><strong>전도성:</strong> ISO 9563 정전기 전도성</li>
+                            <li><strong>안정성:</strong> 우수한 치수 안정성 (신율 없음)</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>상용 제품:</strong>
+                        <ul>
+                            <li>Gates Poly Chain® Carbon™ Volt®</li>
+                            <li>Continental Synchroforce Carbon (2017년 출시)</li>
+                            <li>하이브리드 유리-탄소섬유 인장 부재 기술</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 2: 신규 개발 중인 소재 -->
+                <section id="section2" class="section">
+                    <h2>2. 신규 개발 중인 폴리머 소재</h2>
+                    
+                    <h3>2.1 탄소나노튜브(CNT) 복합재</h3>
+                    <span class="tag trl-mid">TRL 4-6</span>
+                    <span class="tag">연구/프로토타입 단계</span>
+                    
+                    <p>CNT는 뛰어난 물성에도 불구하고 아직 타이밍벨트 상용 제품이 없다. NASA 논문에서 "low technology readiness level" 상태로 평가되었으며, 배터리 응용에서만 일부 TRL 7-8에 도달했다.</p>
+                    
+                    <div class="info-card">
+                        <h4>기술적 특성</h4>
+                        <ul>
+                            <li><strong>강도:</strong> 강철 대비 50-100배, 영률 &gt;1 TPa</li>
+                            <li><strong>전기 전도도:</strong> 구리 대비 단위면적당 1000배</li>
+                            <li><strong>열전도도:</strong> &gt;3000 W/mK</li>
+                            <li><strong>산화 저항성:</strong> 300-400°C</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>현재 과제:</strong>
+                        <ul>
+                            <li>균일 분산 기술 개발 필요</li>
+                            <li>대량 생산 공정 최적화</li>
+                            <li>비용: $50-500/kg</li>
+                        </ul>
+                        <strong>상용화 전망:</strong> 2030-2035년 (5-10년 추가 개발 필요)
+                    </div>
+
+                    <h3>2.2 그래핀 복합재</h3>
+                    <span class="tag trl-mid">TRL 4-6</span>
+                    <span class="tag">실험실→파일럿</span>
+                    
+                    <p>그래핀 복합재는 CNT 대비 경제적인 대안으로 주목받고 있으나, 시장 규모는 초기 단계이다.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">$17-44M</div>
+                            <div class="stat-label">그래핀 복합재 시장 (2024-2025)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$66-123M</div>
+                            <div class="stat-label">2030년 예상 규모</div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>기술적 성과</h4>
+                        <ul>
+                            <li><strong>최적 로딩:</strong> 1-2 wt%에서 47-100% 인장강도 향상</li>
+                            <li><strong>주의사항:</strong> 5 wt% 이상에서는 응집으로 성능 저하</li>
+                            <li><strong>분산 방법:</strong> 라텍스 공침법이 효과적</li>
+                            <li><strong>상용화 전망:</strong> 2026-2029년 특수 응용</li>
+                        </ul>
+                    </div>
+
+                    <h3>2.3 붕소질화 나노튜브(BNNT) 복합재</h3>
+                    <span class="tag trl-low">TRL 3-5</span>
+                    <span class="tag">개념 증명→파일럿</span>
+                    
+                    <p>BNNT는 극한 온도 응용을 위한 유망 소재이나 높은 비용이 상용화의 주요 장벽이다.</p>
+                    
+                    <div class="info-card">
+                        <h4>기술적 성과</h4>
+                        <ul>
+                            <li><strong>열 안정성:</strong> 800-1000°C</li>
+                            <li><strong>영률:</strong> 760-960 GPa</li>
+                            <li><strong>인장강도:</strong> 14-38 GPa</li>
+                            <li><strong>전기 절연성:</strong> 5-6 eV 밴드갭</li>
+                            <li><strong>PU 복합재:</strong> 영률 30% 증가</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>생산 현황:</strong>
+                        <ul>
+                            <li>BNNT Technology (호주): 킬로그램 규모 생산</li>
+                            <li>Naieel Technology (한국 대전): 톤 단위 생산능력</li>
+                            <li>비용: $150/그램 (BNNT Technology 기준)</li>
+                        </ul>
+                        <strong>상용화 전망:</strong> 2028-2032년
+                    </div>
+
+                    <h3>2.4 자가치유 폴리머</h3>
+                    <span class="tag trl-low">TRL 3-5</span>
+                    <span class="tag">연구 단계</span>
+                    
+                    <p>자가치유 메커니즘을 통해 균열 자동 복구 및 수명 연장이 가능한 차세대 소재이다.</p>
+                    
+                    <div class="info-card">
+                        <h4>메커니즘</h4>
+                        <ul>
+                            <li>가역적 공유결합 (Diels-Alder, 디설파이드)</li>
+                            <li>초분자 상호작용 (수소결합, 금속-리간드)</li>
+                            <li>바이트리머 (촉매 없는 실온 치유)</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>주요 성과:</strong>
+                        <ul>
+                            <li>Texas A&M (2025): 신규 천공 반응 DAP</li>
+                            <li>최대 99.9% 회복 효율 (PU-폼 코팅)</li>
+                        </ul>
+                        <strong>상용화 전망:</strong> 2027-2030년
+                    </div>
+
+                    <h3>2.5 바이오 기반 폴리우레탄</h3>
+                    <span class="tag trl-high">TRL 7-8</span>
+                    <span class="tag">상용화 완료</span>
+                    
+                    <p>지속가능성에 대한 요구 증가로 바이오 기반 PU가 성공적으로 시장에 진입했다.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">$39.7M</div>
+                            <div class="stat-label">2024년 시장 규모</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$64.6M</div>
+                            <div class="stat-label">2030년 예상 규모</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">9%</div>
+                            <div class="stat-label">연평균 성장률</div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>상용 제품</h4>
+                        <p><strong>1. Megadyne MegaEco Biobased (2023-2024)</strong></p>
+                        <ul>
+                            <li>식물 기반 폴리머 (부분 바이오)</li>
+                            <li>프로파일: T5, T10, AT5, AT10</li>
+                            <li>석유 PU와 동등한 성능</li>
+                        </ul>
+                        
+                        <p><strong>2. Breco Brecogreen (2019-2020)</strong></p>
+                        <ul>
+                            <li>38% 바이오 기반 함량 (ASTM D6866)</li>
+                            <li>개선된 저온 유연성, 내가수분해성</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>환경 이점:</strong>
+                        <ul>
+                            <li>석유 기반 대비 40% 적은 온실가스</li>
+                            <li>85% 재활용 가능 (열분해)</li>
+                            <li>온도 범위: -40°C ~ +120°C</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 3: 소재별 핵심 특성 비교 -->
+                <section id="section3" class="section">
+                    <h2>3. 소재별 핵심 특성 비교</h2>
+                    
+                    <h3>3.1 온도 성능</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>소재</th>
+                                    <th>최저 온도</th>
+                                    <th>연속 작동</th>
+                                    <th>최고 온도</th>
+                                    <th>단기 피크</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>폴리우레탄</td>
+                                    <td>-30°C</td>
+                                    <td>-30°C ~ +80°C</td>
+                                    <td>+80°C</td>
+                                    <td>+115°C</td>
+                                </tr>
+                                <tr>
+                                    <td>HNBR</td>
+                                    <td>-40°C</td>
+                                    <td>-40°C ~ +150°C</td>
+                                    <td>+150°C</td>
+                                    <td>+160°C</td>
+                                </tr>
+                                <tr>
+                                    <td>FKM/Viton</td>
+                                    <td>-29°C</td>
+                                    <td>-29°C ~ +260°C</td>
+                                    <td>+260°C</td>
+                                    <td>+260°C</td>
+                                </tr>
+                                <tr>
+                                    <td>실리콘 VMQ</td>
+                                    <td>-65°C</td>
+                                    <td>-65°C ~ +200°C</td>
+                                    <td>+232°C</td>
+                                    <td>+260°C</td>
+                                </tr>
+                                <tr>
+                                    <td>EPDM</td>
+                                    <td>-45°C</td>
+                                    <td>-45°C ~ +130°C</td>
+                                    <td>+150°C</td>
+                                    <td>+175°C</td>
+                                </tr>
+                                <tr>
+                                    <td>탄소섬유 강화</td>
+                                    <td>-30°C</td>
+                                    <td>-30°C ~ +130°C</td>
+                                    <td>+130°C</td>
+                                    <td>+150°C</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>3.2 기계적 물성</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>소재</th>
+                                    <th>경도 (Shore A)</th>
+                                    <th>인장강도</th>
+                                    <th>신율</th>
+                                    <th>내마모성</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>폴리우레탄</td>
+                                    <td>84-92</td>
+                                    <td>50-70 MPa</td>
+                                    <td>410-550%</td>
+                                    <td>탁월 (무분진)</td>
+                                </tr>
+                                <tr>
+                                    <td>HNBR</td>
+                                    <td>45-98</td>
+                                    <td>7-17.5 MPa</td>
+                                    <td>175-285%</td>
+                                    <td>매우 우수</td>
+                                </tr>
+                                <tr>
+                                    <td>FKM</td>
+                                    <td>50-95</td>
+                                    <td>7-17.5 MPa</td>
+                                    <td>100-500%</td>
+                                    <td>우수</td>
+                                </tr>
+                                <tr>
+                                    <td>실리콘</td>
+                                    <td>20-80</td>
+                                    <td>5-10 MPa</td>
+                                    <td>중등도</td>
+                                    <td>불량</td>
+                                </tr>
+                                <tr>
+                                    <td>EPDM</td>
+                                    <td>~70</td>
+                                    <td>중등도</td>
+                                    <td>높음</td>
+                                    <td>보통</td>
+                                </tr>
+                                <tr>
+                                    <td>탄소섬유 강화</td>
+                                    <td>90-95</td>
+                                    <td>150-200 MPa</td>
+                                    <td>낮음</td>
+                                    <td>탁월</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>3.3 내구 수명</h3>
+                    
+                    <div class="info-card">
+                        <h4>자동차 타이밍벨트</h4>
+                        <ul>
+                            <li><strong>현대 HNBR:</strong> 80,000-100,000 마일</li>
+                            <li><strong>Mitsuboshi EPDM:</strong> 90,000-100,000 마일</li>
+                            <li><strong>탄소섬유 강화:</strong> 100,000+ 마일</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>산업용 타이밍벨트</h4>
+                        <ul>
+                            <li><strong>PU:</strong> 표준 수명 (일반 조건)</li>
+                            <li><strong>탄소섬유 강화:</strong> PU 대비 3배 수명</li>
+                            <li><strong>실리콘:</strong> 고온 응용에서 PU 대비 2-3배</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 4: TRL 분류 -->
+                <section id="section4" class="section">
+                    <h2>4. 기술성숙도(TRL) 분류표</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>소재 유형</th>
+                                    <th>TRL</th>
+                                    <th>상용화 상태</th>
+                                    <th>시기</th>
+                                    <th>주요 업체</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="background: #d4edda;">
+                                    <td colspan="5" style="font-weight: bold; color: #155724;">상용화 완료 (TRL 7-9)</td>
+                                </tr>
+                                <tr>
+                                    <td>폴리우레탄 (TPU)</td>
+                                    <td>9</td>
+                                    <td>전면 상용</td>
+                                    <td>현재</td>
+                                    <td>Gates, Continental, Megadyne</td>
+                                </tr>
+                                <tr>
+                                    <td>탄소섬유 강화</td>
+                                    <td>9</td>
+                                    <td>전면 상용</td>
+                                    <td>현재</td>
+                                    <td>Gates, Continental</td>
+                                </tr>
+                                <tr>
+                                    <td>HNBR</td>
+                                    <td>9</td>
+                                    <td>전면 상용</td>
+                                    <td>현재</td>
+                                    <td>Gates, Mitsuboshi</td>
+                                </tr>
+                                <tr>
+                                    <td>EPDM</td>
+                                    <td>8-9</td>
+                                    <td>상용</td>
+                                    <td>현재</td>
+                                    <td>Mitsuboshi, York</td>
+                                </tr>
+                                <tr>
+                                    <td>바이오 기반 PU</td>
+                                    <td>7-8</td>
+                                    <td>상용 라인</td>
+                                    <td>2023-2024</td>
+                                    <td>Megadyne, Breco</td>
+                                </tr>
+                                <tr>
+                                    <td>실리콘 벨트</td>
+                                    <td>7</td>
+                                    <td>틈새 상용</td>
+                                    <td>현재</td>
+                                    <td>F.N. Sheppard, Puteken</td>
+                                </tr>
+                                <tr style="background: #fff3cd;">
+                                    <td colspan="5" style="font-weight: bold; color: #856404;">파일럿/실증 (TRL 5-7)</td>
+                                </tr>
+                                <tr>
+                                    <td>그래핀 복합재</td>
+                                    <td>5-6</td>
+                                    <td>파일럿 단계</td>
+                                    <td>2026-2029</td>
+                                    <td>Northwestern, Princeton</td>
+                                </tr>
+                                <tr style="background: #f8d7da;">
+                                    <td colspan="5" style="font-weight: bold; color: #721c24;">연구 단계 (TRL 3-5)</td>
+                                </tr>
+                                <tr>
+                                    <td>CNT 복합재</td>
+                                    <td>4-6</td>
+                                    <td>연구 단계</td>
+                                    <td>2030-2035</td>
+                                    <td>NASA, 대학 연구실</td>
+                                </tr>
+                                <tr>
+                                    <td>BNNT 복합재</td>
+                                    <td>3-5</td>
+                                    <td>연구 단계</td>
+                                    <td>2028-2032</td>
+                                    <td>NASA, BNNT Materials</td>
+                                </tr>
+                                <tr>
+                                    <td>자가치유 폴리머</td>
+                                    <td>3-5</td>
+                                    <td>실험실 시연</td>
+                                    <td>2027-2030</td>
+                                    <td>Texas A&M</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 5: 시장 현황 및 전망 -->
+                <section id="section5" class="section">
+                    <h2>5. 시장 현황 및 전망</h2>
+                    
+                    <h3>5.1 글로벌 시장 규모</h3>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">$7.5B</div>
+                            <div class="stat-label">2024년 전체 시장</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$10.9B</div>
+                            <div class="stat-label">2033년 예상</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4.2-4.5%</div>
+                            <div class="stat-label">CAGR</div>
+                        </div>
+                    </div>
+
+                    <h3>5.2 세그먼트별 시장</h3>
+                    
+                    <div class="info-card">
+                        <h4>폴리우레탄 타이밍벨트</h4>
+                        <ul>
+                            <li><strong>2024년:</strong> $2.65B</li>
+                            <li><strong>2030년:</strong> $3.2-3.5B</li>
+                            <li><strong>CAGR:</strong> 3-7%</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>자동차</h4>
+                        <ul>
+                            <li><strong>2023년:</strong> $7.1B</li>
+                            <li><strong>2030년:</strong> $9.6B</li>
+                            <li><strong>CAGR:</strong> 4.4%</li>
+                            <li><strong>참고:</strong> 전기차 성장으로 장기적 축소 전망</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>산업용 로봇</h4>
+                        <ul>
+                            <li><strong>2024년:</strong> $5.79B</li>
+                            <li><strong>2035년:</strong> $8.16B</li>
+                            <li><strong>CAGR:</strong> 3.17%</li>
+                            <li><strong>2024년 설치:</strong> 542,000대 (9% 성장)</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>항공우주</h4>
+                        <ul>
+                            <li><strong>2024년:</strong> $0.2-1.5B (정의 범위에 따라 차이)</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>식품가공 장비</h4>
+                        <ul>
+                            <li><strong>전체 시장:</strong> $52.69B-$55.37B (2024)</li>
+                            <li><strong>타이밍벨트:</strong> 이중 일부분</li>
+                        </ul>
+                    </div>
+
+                    <h3>5.3 지역별 시장 분포</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>지역</th>
+                                    <th>시장점유율/규모</th>
+                                    <th>주요 특징</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>아시아-태평양</td>
+                                    <td>41% ($2.9-3.9B)</td>
+                                    <td>
+                                        <strong>일본:</strong> Mitsuboshi, Bando (OEM 품질)<br>
+                                        <strong>중국:</strong> Ningbo Fulong (연간 800만개)<br>
+                                        <strong>인도:</strong> CAGR 6.7% (최고 성장률)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>북미</td>
+                                    <td>$1.8B (2024)</td>
+                                    <td>
+                                        <strong>주도 업체:</strong> Gates, BorgWarner, Dayco<br>
+                                        <strong>특징:</strong> 강력한 애프터마켓 수요
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>유럽</td>
+                                    <td>-</td>
+                                    <td>
+                                        <strong>규정:</strong> Euro 7, 경량화 추진<br>
+                                        <strong>주도 업체:</strong> Continental, Megadyne, Habasit
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 6: 주요 제조사 -->
+                <section id="section6" class="section">
+                    <h2>6. 주요 제조사 및 기술 현황</h2>
+                    
+                    <h3>6.1 글로벌 주요 제조사</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>제조사</th>
+                                    <th>국가</th>
+                                    <th>핵심 제품</th>
+                                    <th>혁신 기술</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Gates</td>
+                                    <td>미국</td>
+                                    <td>Poly Chain® Carbon™</td>
+                                    <td>탄소섬유 강화, ISO 9563</td>
+                                </tr>
+                                <tr>
+                                    <td>Continental</td>
+                                    <td>독일</td>
+                                    <td>Synchromotion, Synchroforce Carbon</td>
+                                    <td>유리-탄소섬유 하이브리드</td>
+                                </tr>
+                                <tr>
+                                    <td>Mitsuboshi</td>
+                                    <td>일본</td>
+                                    <td>SUPER TORQUE, MEGA TORQUE EP</td>
+                                    <td>EPDM 고강성 고무</td>
+                                </tr>
+                                <tr>
+                                    <td>Bando</td>
+                                    <td>일본</td>
+                                    <td>BANCOLLAN™ LSB-U</td>
+                                    <td>FDA 승인, 케블라 강화</td>
+                                </tr>
+                                <tr>
+                                    <td>Megadyne</td>
+                                    <td>이탈리아</td>
+                                    <td>MEGAPOWER 2, MegaEco</td>
+                                    <td>30% 성능 향상, 바이오 기반</td>
+                                </tr>
+                                <tr>
+                                    <td>Dayco</td>
+                                    <td>미국</td>
+                                    <td>HT 테플론</td>
+                                    <td>고온 150°C+ 응용</td>
+                                </tr>
+                                <tr>
+                                    <td>BRECOflex</td>
+                                    <td>독일</td>
+                                    <td>BRECOroll</td>
+                                    <td>16종 PU, 내장 롤러</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>6.2 공급업체 현황</h3>
+                    
+                    <div class="info-card">
+                        <h4>그래핀 공급업체</h4>
+                        <ul>
+                            <li><strong>NanoXplore (캐나다):</strong> TSX 상장, 4,000톤/년</li>
+                            <li><strong>Directa Plus (이탈리아):</strong> AIM 상장, 30톤/년</li>
+                            <li><strong>Universal Matter Ltd.:</strong> 구 Applied Graphene Materials</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>BNNT 공급업체</h4>
+                        <ul>
+                            <li><strong>BNNT Technology (호주):</strong> 킬로그램 생산</li>
+                            <li><strong>Naieel Technology (한국 대전):</strong> 톤 단위 생산능력</li>
+                            <li><strong>BNNT Materials (미국)</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>CNT 공급업체</h4>
+                        <ul>
+                            <li><strong>OCSiAl:</strong> 연간 100톤+ SWCNT</li>
+                            <li><strong>Nanocyl, LG Chem</strong></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 7: 응용 분야별 적합 소재 -->
+                <section id="section7" class="section">
+                    <h2>7. 응용 분야별 적합 소재 매트릭스</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>응용 분야</th>
+                                    <th>1차 추천</th>
+                                    <th>2차 추천</th>
+                                    <th>핵심 요구사항</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>자동차 엔진 타이밍</td>
+                                    <td>HNBR</td>
+                                    <td>탄소섬유-HNBR</td>
+                                    <td>-30~+150°C, 오일 저항, 8만+ 마일</td>
+                                </tr>
+                                <tr>
+                                    <td>산업 자동화/포장</td>
+                                    <td>PU (92A)</td>
+                                    <td>바이오 PU</td>
+                                    <td>무분진, 내마모, FDA 등급</td>
+                                </tr>
+                                <tr>
+                                    <td>정밀 직선 운동</td>
+                                    <td>PU ATL</td>
+                                    <td>탄소섬유 강화 PU</td>
+                                    <td>백래시 <50μm, 낮은 신율</td>
+                                </tr>
+                                <tr>
+                                    <td>고온 산업</td>
+                                    <td>HNBR</td>
+                                    <td>EPDM</td>
+                                    <td>150°C 연속, 오일 노출 여부</td>
+                                </tr>
+                                <tr>
+                                    <td>옥외/내후성</td>
+                                    <td>EPDM</td>
+                                    <td>실리콘</td>
+                                    <td>UV/오존 저항, -45~+150°C</td>
+                                </tr>
+                                <tr>
+                                    <td>식품 가공(고온)</td>
+                                    <td>실리콘</td>
+                                    <td>FDA PU</td>
+                                    <td>200°C+, 비독성, 식품 안전</td>
+                                </tr>
+                                <tr>
+                                    <td>고성능 자동차</td>
+                                    <td>탄소섬유 강화</td>
+                                    <td>HNBR+아라미드</td>
+                                    <td>300% 강도, 고온, 컴팩트</td>
+                                </tr>
+                                <tr>
+                                    <td>E-모빌리티</td>
+                                    <td>탄소섬유 강화</td>
+                                    <td>저소음 PU</td>
+                                    <td>저소음, 경량, 내구성</td>
+                                </tr>
+                                <tr>
+                                    <td>지속가능 제조</td>
+                                    <td>바이오 PU</td>
+                                    <td>재활용 PU</td>
+                                    <td>CO2 감축, 40% 저배출</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 8: 기술 로드맵 -->
+                <section id="section8" class="section">
+                    <h2>8. 기술 로드맵</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-year">단기 (2024-2027)</div>
+                                <ul>
+                                    <li>탄소섬유 강화 벨트 보급 확대</li>
+                                    <li>바이오 기반 PU 시장 성장</li>
+                                    <li>HNBR 150°C+ 제형 상용화</li>
+                                    <li>그래핀 1-2 phr 복합재 파일럿</li>
+                                    <li>스마트 센싱 기술 통합</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-year">중기 (2027-2030)</div>
+                                <ul>
+                                    <li>그래핀 복합재 첫 상용 제품</li>
+                                    <li>자가치유 프로토타입 테스트</li>
+                                    <li>CNT 분산 기술 개선</li>
+                                    <li>바이오 기반 50%+ 함량 달성</li>
+                                    <li>EV 하이브리드 시스템 전용 소재</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-year">장기 (2030-2035)</div>
+                                <ul>
+                                    <li>CNT 복합재 상용화</li>
+                                    <li>BNNT 특수 응용 (비용 하락 시)</li>
+                                    <li>상용 자가치유 타이밍벨트</li>
+                                    <li>완전 순환경제 벨트 소재</li>
+                                    <li>임베디드 센서 표준화</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 9: 결론 및 권고사항 -->
+                <section id="section9" class="section">
+                    <h2>9. 결론 및 권고사항</h2>
+                    
+                    <h3>9.1 핵심 발견사항</h3>
+                    
+                    <div class="info-card">
+                        <h4>상용화 성공 소재</h4>
+                        <ol>
+                            <li><strong>탄소섬유 강화 벨트:</strong> Gates Poly Chain Carbon, TRL 9</li>
+                            <li><strong>바이오 기반 PU:</strong> Megadyne/Breco 2023-2024 출시</li>
+                            <li><strong>HNBR 고도화:</strong> 150°C 연속, 자동차 표준</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>개발 중 유망 기술</h4>
+                        <ul>
+                            <li><strong>CNT 복합재 (TRL 4-6):</strong> 2030-2035년 상용화 예상</li>
+                            <li><strong>그래핀 복합재 (TRL 5-6):</strong> 2026-2029년, 시장 $17-44M</li>
+                            <li><strong>BNNT (TRL 3-5):</strong> 900°C 열안정성, $150/그램으로 경제성 과제</li>
+                            <li><strong>자가치유 폴리머 (TRL 3-5):</strong> 99.9% 회복, 2027-2030년</li>
+                        </ul>
+                    </div>
+
+                    <h3>9.2 투자 우선순위</h3>
+                    
+                    <div class="info-card">
+                        <h4>즉시 투자 (검증된 기술)</h4>
+                        <ol>
+                            <li>탄소섬유 강화 기술 (이미 상용화)</li>
+                            <li>그래핀 1-2 phr 최적화</li>
+                            <li>바이오 기반 PU 확대</li>
+                            <li>HNBR 160°C 목표 제형</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>중기 개발 (2-3년)</h4>
+                        <ol>
+                            <li>그래핀 규모 확대 실증</li>
+                            <li>CNT 분산 기술 개선</li>
+                            <li>하이브리드 유리-탄소섬유 시스템</li>
+                            <li>스마트 센서 통합</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>장기 모니터링 (5-10년)</h4>
+                        <ol>
+                            <li>CNT 상용화 (TRL 상승 대기)</li>
+                            <li>BNNT (비용 $10-20/그램 하락 시)</li>
+                            <li>자가치유 메커니즘 검증</li>
+                            <li>100% 바이오 기반 PU</li>
+                        </ol>
+                    </div>
+
+                    <h3>9.3 시장 진입 전략</h3>
+                    
+                    <div class="highlight">
+                        <strong>우선 타깃 시장:</strong>
+                        <ol>
+                            <li><strong>산업용 로봇/자동화:</strong> 안정적 성장, 고성능 요구</li>
+                            <li><strong>바이오 기반 제품:</strong> 규제 추진, 지속가능성 수요</li>
+                            <li><strong>고성능 자동차:</strong> 프리미엄 가격, 탄소섬유 강화</li>
+                            <li><strong>식품/의료:</strong> FDA 준수, 고마진</li>
+                        </ol>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">$7.5B</div>
+                            <div class="stat-label">전체 타이밍벨트 시장</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$2.65B</div>
+                            <div class="stat-label">PU 세그먼트</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$17-44M</div>
+                            <div class="stat-label">그래핀 복합재 (초기)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">542K</div>
+                            <div class="stat-label">2024년 로봇 설치 (9%↑)</div>
+                        </div>
+                    </div>
+
+                    <h3>9.4 R&D 권고사항</h3>
+                    
+                    <div class="info-card">
+                        <h4>핵심 기술 개발</h4>
+                        <ol>
+                            <li>탄소섬유 정렬 제어 기술</li>
+                            <li>그래핀 분산 최적화 (라텍스 공침법)</li>
+                            <li>바이오폴리올 다변화</li>
+                            <li>센서 임베딩 신뢰성</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>기술 격차 해결</h4>
+                        <ul>
+                            <li>나노재료 균일 분산</li>
+                            <li>자가치유 활성화 최적화</li>
+                            <li>바이오 기반 소재 극한 성능</li>
+                            <li>대량 생산 공정 표준화</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Appendix -->
+                <section class="section">
+                    <h2>부록: 주요 데이터 출처</h2>
+                    
+                    <div class="info-card">
+                        <ul>
+                            <li><strong>학술 문헌:</strong> ACS, Nature, ScienceDirect, SpringerOpen (2020-2024)</li>
+                            <li><strong>산업 보고서:</strong> IMARC, Grand View Research, Spherical Insights, MRFR (2024-2025)</li>
+                            <li><strong>제조사 자료:</strong> Gates, Continental, Mitsuboshi, Bando, Megadyne 기술 데이터시트</li>
+                            <li><strong>특허 데이터베이스:</strong> USPTO, EPO, Google Patents (2020-2024)</li>
+                            <li><strong>시장 분석:</strong> Verified Market Reports, Credence Research</li>
+                        </ul>
+                        
+                        <p style="margin-top: 1rem;"><strong>보고서 작성 기준일:</strong> 2025년 11월 17일</p>
+                        <p><strong>조사 대상 기간:</strong> 2020-2024년 (최근 5년)</p>
+                        <p><strong>지역 범위:</strong> 글로벌 (미국, 유럽, 일본, 한국, 중국 중점)</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        // Navigation highlighting
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function highlightNavigation() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        const mainContent = document.querySelector('.main-content');
+
+        mainContent.addEventListener('scroll', () => {
+            if (mainContent.scrollTop > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+            highlightNavigation();
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const mainContentDiv = document.getElementById('mainContent');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            if (searchTerm === '') {
+                // Reset highlighting
+                const highlighted = mainContentDiv.querySelectorAll('.highlight-search');
+                highlighted.forEach(el => {
+                    el.outerHTML = el.textContent;
+                });
+                return;
+            }
+
+            // Remove previous highlights
+            const highlighted = mainContentDiv.querySelectorAll('.highlight-search');
+            highlighted.forEach(el => {
+                el.outerHTML = el.textContent;
+            });
+
+            // Add new highlights
+            const walker = document.createTreeWalker(
+                mainContentDiv,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+
+            const nodesToReplace = [];
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (node.nodeValue.toLowerCase().includes(searchTerm) && 
+                    node.parentElement.tagName !== 'SCRIPT' && 
+                    node.parentElement.tagName !== 'STYLE') {
+                    nodesToReplace.push(node);
+                }
+            }
+
+            nodesToReplace.forEach(node => {
+                const span = document.createElement('span');
+                span.innerHTML = node.nodeValue.replace(
+                    new RegExp(searchTerm, 'gi'),
+                    match => `<span class="highlight-search" style="background: yellow; font-weight: bold;">${match}</span>`
+                );
+                node.parentNode.replaceChild(span, node);
+            });
+        });
+
+        // Initialize navigation highlighting
+        highlightNavigation();
+    </script>
+</body>
+</html>
